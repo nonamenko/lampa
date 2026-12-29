@@ -6,25 +6,25 @@
 }(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
   function normalize(value) {
-    return String(value || '').toLowerCase().replace(/С‘/g, 'Рµ').replace(/[._\-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return String(value || '').toLowerCase().replace(/\u0451/g, '\u0435').replace(/[._\-]+/g, ' ').replace(/\s+/g, ' ').trim();
   }
-  var language = /(?:^|[^a-zР°-СЏС–С—С”Т‘])(ukrainian|ukrain|ukr|ua|uk|СѓРєСЂ|СЂСѓСЃ|СЂРѕСЃ|СѓРєСЂР°С—РЅ[Р°-СЏС–С—С”Т‘]*|СѓРєСЂР°РёРЅ[Р°-СЏС–С—С”Т‘]*|russian|rus|ru|СЂСѓСЃСЃРє[Р°-СЏ]*|СЂРѕСЃС–Р№[Р°-СЏС–С—С”Т‘]*)(?=$|[^a-zР°-СЏС–С—С”Т‘])/g;
-  function langOf(token) { return /^(uk|ua|СѓРєСЂ)/.test(token) ? 'uk' : 'ru'; }
+  var language = /(?:^|[^a-z\u0430-\u044f\u0456\u0457\u0454\u0491])(ukrainian|ukrain|ukr|ua|uk|\u0443\u043a\u0440|\u0440\u0443\u0441|\u0440\u043e\u0441|\u0443\u043a\u0440\u0430\u0457\u043d[\u0430-\u044f\u0456\u0457\u0454\u0491]*|\u0443\u043a\u0440\u0430\u0438\u043d[\u0430-\u044f\u0456\u0457\u0454\u0491]*|russian|rus|ru|\u0440\u0443\u0441\u0441\u043a[\u0430-\u044f]*|\u0440\u043e\u0441\u0456\u0439[\u0430-\u044f\u0456\u0457\u0454\u0491]*)(?=$|[^a-z\u0430-\u044f\u0456\u0457\u0454\u0491])/g;
+  function langOf(token) { return /^(uk|ua|\u0443\u043a\u0440)/.test(token) ? 'uk' : 'ru'; }
   function dubbed(text) {
-    return /(?:^|[^a-zР°-СЏС–С—С”Т‘])(?:dub(?:bed)?|db|РґР±|Рґ|РґСѓР±Р»СЏР¶[Р°-СЏ]*|РґСѓР±Р»[РµСЊРёС–СЊРѕР°-СЏС–С—С”Т‘]*|d)(?=$|[^a-zР°-СЏС–С—С”Т‘])/.test(normalize(text));
+    return /(?:^|[^a-z\u0430-\u044f\u0456\u0457\u0454\u0491])(?:dub(?:bed)?|db|\u0434\u0431|\u0434|\u0434\u0443\u0431\u043b\u044f\u0436[\u0430-\u044f]*|\u0434\u0443\u0431\u043b[\u0435\u044c\u0438\u0456\u044c\u043e\u0430-\u044f\u0456\u0457\u0454\u0491]*|d)(?=$|[^a-z\u0430-\u044f\u0456\u0457\u0454\u0491])/.test(normalize(text));
   }
   var studios = [
-    ['TVShows', /(?:^|[^a-zР°-СЏ])(?:tv\s*shows|С‚РІ\s*С€РѕСѓ[СЃР·]?)(?=$|[^a-zР°-СЏ])/],
+    ['TVShows', /(?:^|[^a-z\u0430-\u044f])(?:tv\s*shows|\u0442\u0432\s*\u0448\u043e\u0443[\u0441\u0437]?)(?=$|[^a-z\u0430-\u044f])/],
     ['Red Head Sound', /(?:^|[^a-z])(?:red\s*head\s*sound|rhs)(?=$|[^a-z])/],
-    ['HDRezka', /(?:^|[^a-zР°-СЏ])(?:hd\s*rezka(?:\s*studio)?|hd\s*СЂРµР·РєР°|СЂРµР·РєР°)(?=$|[^a-zР°-СЏ])/],
-    ['РљСѓР±РёРє РІ РљСѓР±Рµ', /(?:^|[^a-zР°-СЏС–С—])(?:kubik(?:\s*v\s*kube)?|РєСѓР±РёРє(?:\s*РІ\s*РєСѓР±Рµ)?|РєСѓР±С–Рє)(?=$|[^a-zР°-СЏС–С—])/],
+    ['HDRezka', /(?:^|[^a-z\u0430-\u044f])(?:hd\s*rezka(?:\s*studio)?|hd\s*\u0440\u0435\u0437\u043a\u0430|\u0440\u0435\u0437\u043a\u0430)(?=$|[^a-z\u0430-\u044f])/],
+    ['\u041a\u0443\u0431\u0438\u043a \u0432 \u041a\u0443\u0431\u0435', /(?:^|[^a-z\u0430-\u044f\u0456\u0457])(?:kubik(?:\s*v\s*kube)?|\u043a\u0443\u0431\u0438\u043a(?:\s*\u0432\s*\u043a\u0443\u0431\u0435)?|\u043a\u0443\u0431\u0456\u043a)(?=$|[^a-z\u0430-\u044f\u0456\u0457])/],
     ['LostFilm', /(?:^|[^a-z])lost\s*film(?:\s*tv)?(?=$|[^a-z])/]
   ];
   function voiceInfo(value) {
-    var tracks = Array.isArray(value) ? value : [value], best = {rank: 7, label: 'Р†РЅС€Р° РѕР·РІСѓС‡РєР°', language: null};
+    var tracks = Array.isArray(value) ? value : [value], best = {rank: 7, label: '\u0406\u043d\u0448\u0430 \u043e\u0437\u0432\u0443\u0447\u043a\u0430', language: null};
     tracks.forEach(function (track) {
       var object = track && typeof track === 'object', text = normalize(object ? [track.title, track.name, track.translation, track.studio, track.type].filter(Boolean).join(' ') : track);
-      if (object && /^(?:subtitles?|text|СЃСѓР±С‚РёС‚)/.test(normalize(track.type || ''))) return;
+      if (object && /^(?:subtitles?|text|\u0441\u0443\u0431\u0442\u0438\u0442)/.test(normalize(track.type || ''))) return;
       var explicit = object ? normalize(track.language || track.lang || '') : '';
       var clauses = text.split(/[|;\n+\/]/);
       if (explicit) clauses = [explicit + ' ' + text];
@@ -34,9 +34,9 @@
         // Associate translation words only inside a language's own span. A shared DUB tag is ambiguous.
         markers.forEach(function (marker, i) {
           var segment = markers.length === 1 ? clause : clause.slice(marker.start, i + 1 < markers.length ? markers[i + 1].start : clause.length);
-          if (!/(?:subtitles?|\bsubs?\b|СЃСѓР±С‚РёС‚)/.test(segment) && dubbed(segment)) {
+          if (!/(?:subtitles?|\bsubs?\b|\u0441\u0443\u0431\u0442\u0438\u0442)/.test(segment) && dubbed(segment)) {
             var rank = marker.lang === 'uk' ? 0 : 1;
-            if (rank < best.rank) best = {rank: rank, label: marker.lang === 'uk' ? 'РЈРєСЂР°С—РЅСЃСЊРєРёР№ РґСѓР±Р»СЏР¶' : 'Р РѕСЃС–Р№СЃСЊРєРёР№ РґСѓР±Р»СЏР¶', language: marker.lang};
+            if (rank < best.rank) best = {rank: rank, label: marker.lang === 'uk' ? '\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0438\u0439 \u0434\u0443\u0431\u043b\u044f\u0436' : '\u0420\u043e\u0441\u0456\u0439\u0441\u044c\u043a\u0438\u0439 \u0434\u0443\u0431\u043b\u044f\u0436', language: marker.lang};
           }
         });
       });
@@ -52,7 +52,7 @@
     }
     (Array.isArray(value) ? value : [value]).forEach(function (track) {
       var object = track && typeof track === 'object';
-      if (object && /^(?:subtitles?|text|СЃСѓР±С‚РёС‚)/.test(normalize(track.type || ''))) return;
+      if (object && /^(?:subtitles?|text|\u0441\u0443\u0431\u0442\u0438\u0442)/.test(normalize(track.type || ''))) return;
       var text = normalize(object ? [track.title, track.name, track.translation, track.studio, track.type].filter(Boolean).join(' ') : track);
       var explicit = object ? normalize(track.language || track.lang || '') : '';
       (explicit ? [explicit + ' ' + text] : text.split(/[|;\n+\/]/)).forEach(function (clause) {
@@ -61,13 +61,13 @@
         while ((match = language.exec(clause))) markers.push({lang: langOf(match[1]), start: match.index});
         markers.forEach(function (marker, i) {
           var segment = markers.length === 1 ? clause : clause.slice(marker.start, i + 1 < markers.length ? markers[i + 1].start : clause.length);
-          if (!/(?:subtitles?|\bsubs?\b|СЃСѓР±С‚РёС‚)/.test(segment) && dubbed(segment)) {
+          if (!/(?:subtitles?|\bsubs?\b|\u0441\u0443\u0431\u0442\u0438\u0442)/.test(segment) && dubbed(segment)) {
             knownDub = true;
-            add(marker.lang === 'uk' ? 0 : 1, marker.lang === 'uk' ? 'РЈРєСЂР°С—РЅСЃСЊРєРёР№ РґСѓР±Р»СЏР¶' : 'Р РѕСЃС–Р№СЃСЊРєРёР№ РґСѓР±Р»СЏР¶', marker.lang);
+            add(marker.lang === 'uk' ? 0 : 1, marker.lang === 'uk' ? '\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0438\u0439 \u0434\u0443\u0431\u043b\u044f\u0436' : '\u0420\u043e\u0441\u0456\u0439\u0441\u044c\u043a\u0438\u0439 \u0434\u0443\u0431\u043b\u044f\u0436', marker.lang);
           }
         });
-        if (/(?:subtitles?|\bsubs?\b|СЃСѓР±С‚РёС‚)/.test(clause)) return;
-        if (!knownDub && dubbed(clause)) add(1.5, 'Р”СѓР±Р»СЏР¶ В· РјРѕРІСѓ РЅРµ РІРєР°Р·Р°РЅРѕ', null);
+        if (/(?:subtitles?|\bsubs?\b|\u0441\u0443\u0431\u0442\u0438\u0442)/.test(clause)) return;
+        if (!knownDub && dubbed(clause)) add(1.5, '\u0414\u0443\u0431\u043b\u044f\u0436 \u00b7 \u043c\u043e\u0432\u0443 \u043d\u0435 \u0432\u043a\u0430\u0437\u0430\u043d\u043e', null);
         studios.slice(0, 2).forEach(function (studio, i) {
           if (studio[1].test(clause)) add(i + 2, studio[0], explicit || null);
         });
@@ -241,12 +241,12 @@
    heading.append($('<span class="mama-choice__count"></span>').text(options.length));section.append(heading);
    if(group.subtitle)section.append($('<div class="mama-choice__hint"></div>').text(group.subtitle));
    var list=$('<div class="mama-choice__list"></div>');section.append(list);
-   if(!options.length)list.append($('<div class="mama-choice__empty"></div>').text('Р”РѕСЃС‚СѓРїРЅРёС… РІР°СЂС–Р°РЅС‚С–РІ РЅРµ Р·РЅР°Р№РґРµРЅРѕ'));
+   if(!options.length)list.append($('<div class="mama-choice__empty"></div>').text('\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u0438\u0445 \u0432\u0430\u0440\u0456\u0430\u043d\u0442\u0456\u0432 \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e'));
    options.forEach(function(option,rowIndex){
     var row=$('<div class="mama-choice__row selector"></div>'),text=$('<div></div>');
     text.append($('<div class="mama-choice__label"></div>').text(option.label));
     if(option.detail)text.append($('<div class="mama-choice__detail"></div>').text(option.detail));
-    row.append(text);row.append($('<div class="mama-choice__quality"></div>').text(option.quality||'РЇРєС–СЃС‚СЊ РЅРµРІС–РґРѕРјР°'));
+    row.append(text);row.append($('<div class="mama-choice__quality"></div>').text(option.quality||'\u042f\u043a\u0456\u0441\u0442\u044c \u043d\u0435\u0432\u0456\u0434\u043e\u043c\u0430'));
     row.on('hover:focus',function(e){
      column=columnIndex;positions[columnIndex]=rowIndex;
      var panel=list[0],card=row[0];
@@ -261,7 +261,7 @@
    });columns.append(section);
   });
   opened=true;
-  L.Modal.open({title:params.title||'РћР±РµСЂС–С‚СЊ РѕР·РІСѓС‡РєСѓ',html:body,size:'large',scroll_to_center:false,onBack:back});
+  L.Modal.open({title:params.title||'\u041e\u0431\u0435\u0440\u0456\u0442\u044c \u043e\u0437\u0432\u0443\u0447\u043a\u0443',html:body,size:'large',scroll_to_center:false,onBack:back});
   for(var i=0;i<rows.length;i++)if(rows[i].length){column=i;break;}
   L.Controller.add('mama-choice',{invisible:true,toggle:function(){L.Controller.collectionSet(body);focus();},up:function(){vertical(-1);},down:function(){vertical(1);},left:function(){horizontal(-1);},right:function(){horizontal(1);},back:back});
   L.Controller.toggle('mama-choice');
@@ -276,22 +276,22 @@
  var L=Lampa,R=window.MamaAutoRank,busy=false,run=0,loadingActive=false;
  function note(s){L.Noty.show(s);}
  function stopLoading(){if(!loadingActive)return;loadingActive=false;L.Loading.stop();}
- function request(url,text,body){return new Promise(function(ok,fail){var x=new XMLHttpRequest();x.open(body?'POST':'GET',url);x.timeout=12000;x.onload=function(){if(x.status!==200)return fail(new Error('HTTP '+x.status));try{ok(text?x.responseText:JSON.parse(x.responseText));}catch(e){fail(e);}};x.onerror=x.ontimeout=function(){fail(new Error('РњРµСЂРµР¶Р° РЅРµРґРѕСЃС‚СѓРїРЅР°'));};if(body)x.setRequestHeader('Content-Type','application/json');x.send(body?JSON.stringify(body):null);});}
- function call(fn,args,timeout){return new Promise(function(ok,fail){var timer=setTimeout(function(){fail(new Error('Р§Р°СЃ РѕС‡С–РєСѓРІР°РЅРЅСЏ РІРёС‡РµСЂРїР°РЅРѕ'));},timeout||15000);fn.apply(null,args.concat([function(x){clearTimeout(timer);ok(x);},function(){clearTimeout(timer);fail(new Error('Р”Р¶РµСЂРµР»Рѕ РЅРµРґРѕСЃС‚СѓРїРЅРµ'));}]));});}
+ function request(url,text,body){return new Promise(function(ok,fail){var x=new XMLHttpRequest();x.open(body?'POST':'GET',url);x.timeout=12000;x.onload=function(){if(x.status!==200)return fail(new Error('HTTP '+x.status));try{ok(text?x.responseText:JSON.parse(x.responseText));}catch(e){fail(e);}};x.onerror=x.ontimeout=function(){fail(new Error('\u041c\u0435\u0440\u0435\u0436\u0430 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430'));};if(body)x.setRequestHeader('Content-Type','application/json');x.send(body?JSON.stringify(body):null);});}
+ function call(fn,args,timeout){return new Promise(function(ok,fail){var timer=setTimeout(function(){fail(new Error('\u0427\u0430\u0441 \u043e\u0447\u0456\u043a\u0443\u0432\u0430\u043d\u043d\u044f \u0432\u0438\u0447\u0435\u0440\u043f\u0430\u043d\u043e'));},timeout||15000);fn.apply(null,args.concat([function(x){clearTimeout(timer);ok(x);},function(){clearTimeout(timer);fail(new Error('\u0414\u0436\u0435\u0440\u0435\u043b\u043e \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0435'));}]));});}
  function isTV(m){return m.media_type==='tv'||!!(m.name||m.first_air_date);}
  function timeline(m,target){var orig=m.original_title||m.original_name||m.title||m.name;return L.Timeline.view(L.Utils.hash(target?[target.season,target.season>10?':':'',target.episode,orig].join(''):orig));}
- function cancelled(token){if(token!==run)throw new Error('РЎРєР°СЃРѕРІР°РЅРѕ');}
+ function cancelled(token){if(token!==run)throw new Error('\u0421\u043a\u0430\u0441\u043e\u0432\u0430\u043d\u043e');}
  function targetEpisode(m){
   if(!isTV(m))return Promise.resolve(null);
   var t=L.Storage.get('mama_auto_episode_'+m.id,{season:1,episode:1});
   var v=timeline(m,t);if(v&&v.percent>=90)t={season:t.season,episode:t.episode+1};
   return request(L.TMDB.api('tv/'+m.id+'/season/'+t.season+'?api_key='+L.TMDB.key()+'&language=uk-UA')).then(function(d){
    var eps=d.episodes||[];if(eps.some(function(e){return e.episode_number===t.episode;}))return t;
-   return request(L.TMDB.api('tv/'+m.id+'/season/'+(t.season+1)+'?api_key='+L.TMDB.key()+'&language=uk-UA')).then(function(next){if(!(next.episodes||[]).length)throw new Error('РќРѕРІРёС… СЃРµСЂС–Р№ РїРѕРєРё РЅРµРјР°С”');return {season:t.season+1,episode:next.episodes[0].episode_number};});
+   return request(L.TMDB.api('tv/'+m.id+'/season/'+(t.season+1)+'?api_key='+L.TMDB.key()+'&language=uk-UA')).then(function(next){if(!(next.episodes||[]).length)throw new Error('\u041d\u043e\u0432\u0438\u0445 \u0441\u0435\u0440\u0456\u0439 \u043f\u043e\u043a\u0438 \u043d\u0435\u043c\u0430\u0454');return {season:t.season+1,episode:next.episodes[0].episode_number};});
   });
  }
  function tier(width,height){return width>=3200||height>=1500?2160:width>=1800||height>=1000?1080:width>=1200||height>=680?720:height>0?480:0;}
- function quality(height){return height>=1500?'4K':height>=1000?'Full HD':height>=680?'HD':height>0?'SD':'РЇРєС–СЃС‚СЊ РЅРµРІС–РґРѕРјР°';}
+ function quality(height){return height>=1500?'4K':height>=1000?'Full HD':height>=680?'HD':height>0?'SD':'\u042f\u043a\u0456\u0441\u0442\u044c \u043d\u0435\u0432\u0456\u0434\u043e\u043c\u0430';}
  function matchRelease(m,t){
   var title=R.normalize(t.Title),year=Number((m.release_date||'').slice(0,4));
   var primary=[m.original_title,m.original_name,m.title,m.name].filter(Boolean);
@@ -300,10 +300,10 @@
   var releaseYears=(title.match(/\b(?:19|20)\d{2}\b/g)||[]).filter(function(y){return !titleYears[y];});
   if(!isTV(m)&&year&&releaseYears.length&&!releaseYears.some(function(y){return Math.abs(Number(y)-year)<=1;}))return false;
   return names.some(function(n){
-   var name=R.normalize(n),tokens=name.split(/[^a-zР°-СЏС–С—С”Т‘0-9]+/).filter(Boolean);
+   var name=R.normalize(n),tokens=name.split(/[^a-z\u0430-\u044f\u0456\u0457\u0454\u04910-9]+/).filter(Boolean);
    var numbers=tokens.filter(function(w){return /^\d+$/.test(w);});
-   var words=tokens.filter(function(w){return w.length>=3&&!/^\d+$/.test(w)&&!/^(the|and|for|with|from|РїСЂРѕ)$/.test(w);});
-   function has(w){return new RegExp('(^|[^a-zР°-СЏС–С—С”Т‘0-9])'+w.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&')+'(?=$|[^a-zР°-СЏС–С—С”Т‘0-9])').test(title);}
+   var words=tokens.filter(function(w){return w.length>=3&&!/^\d+$/.test(w)&&!/^(the|and|for|with|from|\u043f\u0440\u043e)$/.test(w);});
+   function has(w){return new RegExp('(^|[^a-z\u0430-\u044f\u0456\u0457\u0454\u04910-9])'+w.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&')+'(?=$|[^a-z\u0430-\u044f\u0456\u0457\u0454\u04910-9])').test(title);}
    if(!numbers.every(has))return false;
    if(!words.length)return has(name);
    return words.filter(has).length>=Math.ceil(words.length/2);
@@ -312,8 +312,8 @@
  function fileChoice(m,target,files){var videos=files.filter(function(f){return /\.(mkv|mp4|avi|m4v|ts|m2ts|mov|webm)$/i.test(f.path)&&!/(^|[\/\\._ -])(sample|trailer|extras?)([\/\\._ -]|$)/i.test(f.path);});
   L.Torserver.clearFileName(videos);
   if(target)videos=videos.filter(function(f){var p=L.Torserver.parse({movie:m,files:videos,filename:f.path_human,path:f.path});return Number(p.season)===target.season&&Number(p.episode)===target.episode;});
-  videos.sort(function(a,b){return b.length-a.length;});if(!videos.length)throw new Error('РџРѕС‚СЂС–Р±РЅРѕРіРѕ РІС–РґРµРѕС„Р°Р№Р»Р° РЅРµРјР°С”');
-  if(!target&&videos.length>1&&videos[1].length>videos[0].length*.8)throw new Error('РќРµРѕРґРЅРѕР·РЅР°С‡РЅС– С„Р°Р№Р»Рё С„С–Р»СЊРјСѓ');return videos[0];
+  videos.sort(function(a,b){return b.length-a.length;});if(!videos.length)throw new Error('\u041f\u043e\u0442\u0440\u0456\u0431\u043d\u043e\u0433\u043e \u0432\u0456\u0434\u0435\u043e\u0444\u0430\u0439\u043b\u0430 \u043d\u0435\u043c\u0430\u0454');
+  if(!target&&videos.length>1&&videos[1].length>videos[0].length*.8)throw new Error('\u041d\u0435\u043e\u0434\u043d\u043e\u0437\u043d\u0430\u0447\u043d\u0456 \u0444\u0430\u0439\u043b\u0438 \u0444\u0456\u043b\u044c\u043c\u0443');return videos[0];
  }
  function scanTorrents(m,token){var card=Object.assign({},m,{title:m.title||m.name,original_title:m.original_title||m.original_name,genres:m.genres||[]});
   var aliases=L.TMDB&&L.TMDB.api&&m.id?request(L.TMDB.api((isTV(m)?'tv/':'movie/')+m.id+'/translations?api_key='+L.TMDB.key())).then(function(d){card.mama_titles=(d.translations||[]).filter(function(t){return t.iso_639_1==='ru'||t.iso_639_1==='uk';}).map(function(t){return t.data.title||t.data.name;});}).catch(function(){}):Promise.resolve();
@@ -326,7 +326,7 @@
    }),groups={},ranked=R.rank(input).filter(function(c){return R.resolution(c.item.resolution||c.item.title)<=1080;});
    var preferred=ranked.some(function(c){return c.item.voices.length&&!R.cameraQuality(R.normalize(c.item.title))&&R.resolution(c.item.resolution||c.item.title)>=720;});
    ranked.forEach(function(candidate){var voices=candidate.item.voices;
-    if(!voices.length&&!preferred){var v=R.voiceInfo(candidate.item.title);voices=[v.rank<7?v:{rank:7,label:/(?:MVO|РџРњ|РјРЅРѕРіРѕРіРѕР»РѕСЃ|Р±Р°РіР°С‚РѕРіРѕР»РѕСЃ)/i.test(candidate.item.title)?'Р‘Р°РіР°С‚РѕРіРѕР»РѕСЃРЅР° РѕР·РІСѓС‡РєР°':/(?:DVO|РґРІСѓС…РіРѕР»РѕСЃ|РґРІРѕРіРѕР»РѕСЃ)/i.test(candidate.item.title)?'Р”РІРѕРіРѕР»РѕСЃРЅР° РѕР·РІСѓС‡РєР°':'Р†РЅС€Р° РѕР·РІСѓС‡РєР°',language:null}];}
+    if(!voices.length&&!preferred){var v=R.voiceInfo(candidate.item.title);voices=[v.rank<7?v:{rank:7,label:/(?:MVO|\u041f\u041c|\u043c\u043d\u043e\u0433\u043e\u0433\u043e\u043b\u043e\u0441|\u0431\u0430\u0433\u0430\u0442\u043e\u0433\u043e\u043b\u043e\u0441)/i.test(candidate.item.title)?'\u0411\u0430\u0433\u0430\u0442\u043e\u0433\u043e\u043b\u043e\u0441\u043d\u0430 \u043e\u0437\u0432\u0443\u0447\u043a\u0430':/(?:DVO|\u0434\u0432\u0443\u0445\u0433\u043e\u043b\u043e\u0441|\u0434\u0432\u043e\u0433\u043e\u043b\u043e\u0441)/i.test(candidate.item.title)?'\u0414\u0432\u043e\u0433\u043e\u043b\u043e\u0441\u043d\u0430 \u043e\u0437\u0432\u0443\u0447\u043a\u0430':'\u0406\u043d\u0448\u0430 \u043e\u0437\u0432\u0443\u0447\u043a\u0430',language:null}];}
     voices.forEach(function(voice){var key=voice.label,g=groups[key]||(groups[key]={label:key,rank:voice.rank,height:0,candidates:[]});if(g.candidates.some(function(c){return c.item.link===candidate.item.link;}))return;g.results=result;g.candidates.push(Object.assign({},candidate,{voice:voice}));});
    });
    return Object.keys(groups).map(function(k){var g=groups[k];g.candidates.sort(function(a,b){return R.balance(b.item,m.runtime)-R.balance(a.item,m.runtime);});g.height=R.resolution(g.candidates[0].item.resolution||g.candidates[0].item.title);return g;}).sort(function(a,b){return a.rank-b.rank;});
@@ -335,7 +335,7 @@
  function begin(){L.Select.closeAll();L.Controller.toggle('content');busy=true;var token=++run;loadingActive=true;L.Loading.start(function(){if(token!==run)return;stopLoading();run++;busy=false;});return token;}
  function openTorrents(m,option){
   var Base=L.Component.get('torrents');
-  if(!Base)throw new Error('Р РѕР·РґС–Р» С‚РѕСЂРµРЅС‚С–РІ РЅРµРґРѕСЃС‚СѓРїРЅРёР№');
+  if(!Base)throw new Error('\u0420\u043e\u0437\u0434\u0456\u043b \u0442\u043e\u0440\u0435\u043d\u0442\u0456\u0432 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0438\u0439');
   L.Component.add('mama-torrents',function(object){
    Base.call(this,object);var self=this,parse=this.parse,append=this.append,start=this.start,first=true,localFilter={};
    this.getFilterData=function(){return localFilter;};this.setFilterData=function(data){localFilter=data;};
@@ -346,16 +346,16 @@
    };
    this.start=function(){var value=start.apply(this,arguments),root=self.render(),item=root.find('.mama-torrent-recommended').first();if(item.length)L.Controller.collectionFocus(item[0],root.find('.torrent-list'));return value;};
   });
-  stopLoading();L.Activity.push({url:'',title:'РўРѕСЂРµРЅС‚Рё вЂў '+option.label,component:'mama-torrents',search:m.original_title||m.original_name||m.title||m.name,movie:Object.assign({},m,{title:m.title||m.name,original_title:m.original_title||m.original_name,genres:m.genres||[]}),page:1,mama_results:option.results,mama_chosen:Object.assign({},option.candidates[0].item.raw,{mama_recommended:true})});
+  stopLoading();L.Activity.push({url:'',title:'\u0422\u043e\u0440\u0435\u043d\u0442\u0438 \u2022 '+option.label,component:'mama-torrents',search:m.original_title||m.original_name||m.title||m.name,movie:Object.assign({},m,{title:m.title||m.name,original_title:m.original_title||m.original_name,genres:m.genres||[]}),page:1,mama_results:option.results,mama_chosen:Object.assign({},option.candidates[0].item.raw,{mama_recommended:true})});
  }
- L.Listener.follow('torrent',function(e){if(e.type==='render'&&e.element&&e.element.mama_recommended){e.item.addClass('mama-torrent-recommended');e.item.find('.torrent-item__title').prepend($('<span></span>').text('в… Р РµРєРѕРјРµРЅРґРѕРІР°РЅРѕ В· '));}});
+ L.Listener.follow('torrent',function(e){if(e.type==='render'&&e.element&&e.element.mama_recommended){e.item.addClass('mama-torrent-recommended');e.item.find('.torrent-item__title').prepend($('<span></span>').text('\u2605 \u0420\u0435\u043a\u043e\u043c\u0435\u043d\u0434\u043e\u0432\u0430\u043d\u043e \u00b7 '));}});
  function showChoices(m,target,tor,errors){
-  var targetLabel=target?' вЂў РЎРµР·РѕРЅ '+target.season+', СЃРµСЂС–СЏ '+target.episode:'';
-  window.MamaChoiceUI.open({title:'РћР±РµСЂС–С‚СЊ РѕР·РІСѓС‡РєСѓ',subtitle:(m.title||m.name)+targetLabel+' В· Full HD / HD',groups:[
-   {title:'РўРѕСЂРµРЅС‚Рё',subtitle:errors.tor||'Р”СѓР±Р»СЏР¶С– С‚Р° РЅР°Р№РєСЂР°С‰С– РґРѕСЃС‚СѓРїРЅС– РѕР·РІСѓС‡РєРё',options:tor.map(function(o){var best=o.candidates[0].item,seeds=Number(best.seeders)||0,peers=Number(best.peers)||0;return {label:o.label,quality:quality(o.height),detail:(R.cameraQuality(R.normalize(best.title))?'Р•РєСЂР°РЅРЅР° РєРѕРїС–СЏ В· ':'')+o.candidates.length+' СЂРѕР·РґР°С‡ В· '+seeds+' СЃС–РґС–РІ В· '+peers+' РїС–СЂС–РІ В· РІС–РґРєСЂРёС‚Рё СЃРїРёСЃРѕРє',onSelect:function(){if(!busy){try{openTorrents(m,o);}catch(e){note(e.message);}}}};})}
+  var targetLabel=target?' \u2022 \u0421\u0435\u0437\u043e\u043d '+target.season+', \u0441\u0435\u0440\u0456\u044f '+target.episode:'';
+  window.MamaChoiceUI.open({title:'\u041e\u0431\u0435\u0440\u0456\u0442\u044c \u043e\u0437\u0432\u0443\u0447\u043a\u0443',subtitle:(m.title||m.name)+targetLabel+' \u00b7 Full HD / HD',groups:[
+   {title:'\u0422\u043e\u0440\u0435\u043d\u0442\u0438',subtitle:errors.tor||'\u0414\u0443\u0431\u043b\u044f\u0436\u0456 \u0442\u0430 \u043d\u0430\u0439\u043a\u0440\u0430\u0449\u0456 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0456 \u043e\u0437\u0432\u0443\u0447\u043a\u0438',options:tor.map(function(o){var best=o.candidates[0].item,seeds=Number(best.seeders)||0,peers=Number(best.peers)||0;return {label:o.label,quality:quality(o.height),detail:(R.cameraQuality(R.normalize(best.title))?'\u0415\u043a\u0440\u0430\u043d\u043d\u0430 \u043a\u043e\u043f\u0456\u044f \u00b7 ':'')+o.candidates.length+' \u0440\u043e\u0437\u0434\u0430\u0447 \u00b7 '+seeds+' \u0441\u0456\u0434\u0456\u0432 \u00b7 '+peers+' \u043f\u0456\u0440\u0456\u0432 \u00b7 \u0432\u0456\u0434\u043a\u0440\u0438\u0442\u0438 \u0441\u043f\u0438\u0441\u043e\u043a',onSelect:function(){if(!busy){try{openTorrents(m,o);}catch(e){note(e.message);}}}};})}
   ]});
  }
- function start(m){if(busy)return;var token=begin(),errors={};note('РЎРєР°РЅСѓСЋ С‚РѕСЂРµРЅС‚РёвЂ¦');
+ function start(m){if(busy)return;var token=begin(),errors={};note('\u0421\u043a\u0430\u043d\u0443\u044e \u0442\u043e\u0440\u0435\u043d\u0442\u0438\u2026');
   targetEpisode(m).then(function(target){cancelled(token);return scanTorrents(m,token).catch(function(e){cancelled(token);errors.tor=e.message;return [];}).then(function(results){cancelled(token);stopLoading();busy=false;showChoices(m,target,results,errors);});
   }).catch(function(e){if(token===run)note(e.message);}).then(function(){if(token===run){busy=false;stopLoading();}});
  }
@@ -363,7 +363,7 @@
   setTimeout(function(){
    if(root.find('.view--mama-auto').length)return;
    var container=root.find('.buttons--container').first();if(!container.length)return;
-   var button=$('<div class="full-start__button selector view--mama-auto" data-subtitle="РћР·РІСѓС‡РєРё С‚Р° СЏРєС–СЃС‚СЊ"><span>РђРІС‚РѕРјР°С‚РёС‡РЅРёР№ РІРёР±С–СЂ</span></div>');
+   var button=$('<div class="full-start__button selector view--mama-auto" data-subtitle="\u041e\u0437\u0432\u0443\u0447\u043a\u0438 \u0442\u0430 \u044f\u043a\u0456\u0441\u0442\u044c"><span>\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u0438\u0439 \u0432\u0438\u0431\u0456\u0440</span></div>');
    button.on('hover:enter',function(){start(movie);});container.prepend(button);
   },200);
  }
